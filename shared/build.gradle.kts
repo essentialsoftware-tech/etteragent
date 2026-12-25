@@ -68,6 +68,9 @@ kotlin {
                 implementation(libs.kotlinx.coroutines.swing)
             }
         }
+        val iosX64Main by getting
+        val iosArm64Main by getting
+        val iosSimulatorArm64Main by getting
         val iosMain by creating {
             dependsOn(commonMain)
             iosX64Main.dependsOn(this)
@@ -83,6 +86,7 @@ kotlin {
 android {
     namespace = "tech.essentialsoftware.etter.shared"
     compileSdk = 36
+    buildToolsVersion = "36.0.0"
     defaultConfig {
         minSdk = 26
     }

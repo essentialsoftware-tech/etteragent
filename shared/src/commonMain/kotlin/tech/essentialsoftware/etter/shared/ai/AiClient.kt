@@ -7,7 +7,6 @@ import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
-import io.ktor.http.encodeURLPathSegment
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -65,7 +64,7 @@ class AiClient(
         turns: List<AiTurn>,
         temperature: Double,
     ): String {
-        val url = "https://generativelanguage.googleapis.com/v1beta/models/${model.encodeURLPathSegment()}:generateContent"
+        val url = "https://generativelanguage.googleapis.com/v1beta/models/${encodePathSegment(model)}:generateContent"
         val body = buildJsonObject {
             put("contents", buildJsonArray {
                 turns.forEach { turn ->
@@ -145,6 +144,27 @@ class AiClient(
             ?.trim()
             ?.takeIf { it.isNotBlank() }
         return text ?: throw AiException(AiException.Reason.BAD_RESPONSE)
+    }
+
+    private fun encodePathSegment(value: String): String {
+        val encoded = StringBuilder()
+        value.encodeToByteArray().forEach { byte ->
+            val b = byte.toInt() and 0xFF
+            when (b) {
+                in 'a'.code..'z'.code,
+                in 'A'.code..'Z'.code,
+                in '0'.code..'9'.code,
+                '-'.code,
+                '_'.code,
+                '.'.code,
+                '~'.code -> encoded.append(b.toChar())
+                else -> {
+                    encoded.append('%')
+                    encoded.append(b.toString(16).uppercase().padStart(2, '0'))
+                }
+            }
+        }
+        return encoded.toString()
     }
 
     private fun jsonContent(text: String) = buildJsonObject {
