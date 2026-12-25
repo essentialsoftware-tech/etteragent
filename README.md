@@ -53,6 +53,10 @@ Requiere JDK 17+, Android SDK y las dependencias de Compose Multiplatform.
 ./gradlew :composeApp:run
 ```
 
+## CI
+
+Los workflows de `.github/workflows/` compilan la APK de Android y generan una distribución portable para Linux, Windows y macOS. Se ejecutan en pushes a `main`, pull requests y dispatch manual; cada trabajo sube su artefacto durante 7 días.
+
 ## Créditos y licencia
 
 - Basado en [Overcast](https://github.com/sameerasw/Overcast) por Sameer (sameerasw), licencia MIT.
