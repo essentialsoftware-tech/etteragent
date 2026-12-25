@@ -1,0 +1,17 @@
+# Gradle
+*.locked
+*.lock
+build/
+.gradle/
+local.properties
+.idea/
+*.iml
+
+# Android
+*.apk
+*.aab
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
