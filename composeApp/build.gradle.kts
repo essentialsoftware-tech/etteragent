@@ -63,6 +63,18 @@ kotlin {
     }
 }
 
+compose.desktop {
+    application {
+        mainClass = "tech.essentialsoftware.etter.MainKt"
+        from(kotlin.targets["desktop"])
+        nativeDistributions {
+            packageName = "Etter"
+            packageVersion = "1.0.0"
+            includeAllModules = true
+        }
+    }
+}
+
 android {
     namespace = "tech.essentialsoftware.etter"
     compileSdk = 36
