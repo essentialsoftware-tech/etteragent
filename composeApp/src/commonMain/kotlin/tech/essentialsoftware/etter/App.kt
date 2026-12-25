@@ -1,20 +1,20 @@
 package tech.essentialsoftware.etter
 
 import androidx.compose.runtime.Composable
-import tech.essentialsoftware.etter.shared.weather.WeatherRepository
-import tech.essentialsoftware.etter.ui.screens.weather.WeatherScreen
+import androidx.compose.runtime.remember
+import tech.essentialsoftware.etter.shared.agent.AgentRepository
+import tech.essentialsoftware.etter.shared.agent.AgentStore
+import tech.essentialsoftware.etter.shared.agent.InMemoryAgentStore
+import tech.essentialsoftware.etter.ui.screens.agent.AgentScreen
 import tech.essentialsoftware.etter.ui.theme.EtterTheme
 
 @Composable
-fun App() {
+fun App(
+    store: AgentStore? = null,
+) {
     EtterTheme {
-        WeatherScreen(
-            repository = rememberWeatherRepository(),
-        )
+        val agentStore = remember(store) { store ?: InMemoryAgentStore() }
+        val repository = remember(agentStore) { AgentRepository(store = agentStore) }
+        AgentScreen(repository = repository)
     }
-}
-
-@Composable
-private fun rememberWeatherRepository(): WeatherRepository {
-    return androidx.compose.runtime.remember { WeatherRepository() }
 }

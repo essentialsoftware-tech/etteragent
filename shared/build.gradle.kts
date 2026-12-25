@@ -52,6 +52,7 @@ kotlin {
         val commonTest by getting {
             dependencies {
                 implementation(kotlin("test"))
+                implementation(libs.kotlinx.coroutines.test)
             }
         }
         val androidMain by getting {
@@ -67,7 +68,7 @@ kotlin {
                 implementation(libs.kotlinx.coroutines.swing)
             }
         }
-        val iosMain by creating {
+        val iosMain by getting {
             dependsOn(commonMain)
             dependencies {
                 implementation(libs.ktor.client.darwin)

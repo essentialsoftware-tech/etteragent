@@ -55,6 +55,7 @@ fun EtterTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = AppTypography,
+        shapes = EtterShapes,
         content = content,
     )
 }

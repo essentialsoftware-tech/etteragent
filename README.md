@@ -1,47 +1,49 @@
-# Etter ☁️
+# Etter
 
-**Etter** es una alternativa de código abierto_based_ en [Overcast](https://github.com/sameerasw/Overcast) de Sameer, convertida por completo a **Kotlin Multiplatform (KMP)**.
+**Etter** es una alternativa de código abierto al agente personal de IA **Meta Muse**, construida con **Kotlin Multiplatform (KMP)** y **Compose Multiplatform**.
 
-Mantiene la lógica y la UI de Overcast mientras lo hace multiplataforma: **Android**, **Desktop** (Windows/macOS/Linux) e **iOS**.
+La base reutiliza los componentes de [Overcast](https://github.com/sameerasw/Overcast) de Sameer: el tema Material 3, las burbujas de conversación, las preguntas de ejemplo y la arquitectura de proveedores de IA. La aplicación está organizada para Android, Desktop (JVM) e iOS.
 
-## ¿Qué es Etter?
+## Funcionalidad incluida
 
-Etter es una app de clima inmersiva construida con Material 3. Lee del proveedor que elijas en ajustes — Open-Meteo es el predeterminado y no requiere API key.
+- Chat con historial persistente y preguntas de ejemplo.
+- Proveedores Gemini, OpenAI, OpenRouter y Mistral AI, además de APIs compatibles con OpenAI.
+- Instrucciones personalizables del agente y nombre configurable.
+- Memoria local editable que se comparte como contexto con el modelo.
+- Herramienta de clima reutilizando el proveedor Open-Meteo de Overcast.
+- Las acciones de herramientas requieren aprobación explícita antes de ejecutarse.
+- Las claves de API se mantienen solo en memoria; no se escriben en el almacenamiento del dispositivo.
 
-## Plataformas soportadas
+## Alcance actual
 
-| Plataforma | Estado |
-|-----------|--------|
-| Android   | ✅ Compose Multiplatform |
-| Desktop (JVM) | ✅ Compose Multiplatform |
-| iOS       | ✅ Compose Multiplatform (framework KMP) |
+Esta versión implementa el chat, la memoria local, las instrucciones y la aprobación de una herramienta de clima. Todavía no incluye la VM aislada, el navegador automatizado ni los conectores externos de Meta Muse; esas capacidades requerirían una capa de tools y permisos adicional.
 
-## Estructura del proyecto
+## Estructura
 
 ```
 etteragent/
-├── shared/          # Código compartido KMP
-│   ├── weather/     # Modelos de datos del clima
-│   │   ├── model/   # WeatherSnapshot, HourlyForecast, etc.
-│   │   └── provider/# OpenMeteoProvider, WeatherProvider interface
-│   └── WeatherRepository.kt
-├── composeApp/      # UI en Compose Multiplatform
-│   ├── ui/theme/    # Tema Material 3
-│   ├── ui/screens/  # Pantallas (weather, etc.)
-│   └── MainActivity / main (desktop)
-├── build.gradle.kts
-├── settings.gradle.kts
-└── gradle/libs.versions.toml
+├── shared/          # Lógica KMP compartida
+│   ├── ai/          # Proveedores, clientes HTTP y modelos de conversación
+│   ├── agent/       # Repositorio, memoria, herramientas y aprobación
+│   └── weather/     # Modelos y proveedor Open-Meteo reutilizados
+├── composeApp/      # UI multiplataforma
+│   ├── ui/theme/    # Tema basado en Overcast
+│   ├── ui/components/# Burbujas y tarjetas de acciones
+│   └── ui/screens/  # Chat y ajustes del agente
+└── gradle/          # Catálogo de versiones
 ```
 
-## Proveedores de clima
+## Plataformas
 
-- **Open-Meteo** (predeterminado, sin API key) — ✅ Convertido a KMP
-- Otros proveedores de Overcast (MET Norway, NWS, etc.) — pendientes de conversión
+| Plataforma | Entry point |
+| --- | --- |
+| Android | `MainActivity` |
+| Desktop | `main` con Compose Desktop |
+| iOS | `IOSApp` mediante el framework KMP |
 
 ## Building
 
-Requiere JDK 17+ y Android SDK.
+Requiere JDK 17+, Android SDK y las dependencias de Compose Multiplatform.
 
 ```bash
 # Android
@@ -51,11 +53,8 @@ Requiere JDK 17+ y Android SDK.
 ./gradlew :composeApp:run
 ```
 
-## Credits
+## Créditos y licencia
 
-- Basado en [Overcast](https://github.com/sameerasw/Overcast) por Sameer (sameerasw) — MIT License
-- [Open-Meteo](https://open-meteo.com) para datos de pronóstico y geocodificación
-
-## License
-
-[MIT](LICENSE)
+- Basado en [Overcast](https://github.com/sameerasw/Overcast) por Sameer (sameerasw), licencia MIT.
+- Datos de clima de [Open-Meteo](https://open-meteo.com).
+- [MIT](LICENSE)

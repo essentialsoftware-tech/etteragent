@@ -36,7 +36,7 @@ data class WeatherLocation(
     val longitude: Double,
     val name: String? = null,
 ) {
-    val query: String get() = "%.2f,%.2f".format(latitude, longitude)
+    val query: String get() = "$latitude,$longitude"
 }
 
 @Serializable
@@ -188,7 +188,7 @@ data class WeatherState(
     val error: WeatherError? = null,
 )
 
-internal expect fun currentTimeMillis(): Long
+expect fun currentTimeMillis(): Long
 
 private const val HOUR_MS = 60 * 60_000L
 private const val DAY_MS = 24 * HOUR_MS
