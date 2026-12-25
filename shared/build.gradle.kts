@@ -69,7 +69,6 @@ kotlin {
             }
         }
         val iosMain by getting {
-            dependsOn(commonMain)
             dependencies {
                 implementation(libs.ktor.client.darwin)
             }
