@@ -68,7 +68,11 @@ kotlin {
                 implementation(libs.kotlinx.coroutines.swing)
             }
         }
-        val iosMain by getting {
+        val iosMain by creating {
+            dependsOn(commonMain)
+            iosX64Main.dependsOn(this)
+            iosArm64Main.dependsOn(this)
+            iosSimulatorArm64Main.dependsOn(this)
             dependencies {
                 implementation(libs.ktor.client.darwin)
             }
